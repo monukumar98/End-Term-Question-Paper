@@ -1,0 +1,98 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String         @id @default(cuid())
+  name          String
+  email         String         @unique
+  passwordHash  String
+  presentations Presentation[]
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+}
+
+model Presentation {
+  id          String        @id @default(cuid())
+  ownerId     String
+  owner       User          @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  title       String
+  description String        @default("")
+  theme       String        @default("coding-blocks")
+  slides      Slide[]
+  sessions    LiveSession[]
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+  @@index([ownerId])
+}
+
+model Slide {
+  id             String         @id @default(cuid())
+  presentationId String
+  presentation   Presentation   @relation(fields: [presentationId], references: [id], onDelete: Cascade)
+  order          Int
+  type           String
+  title          String
+  body           String         @default("")
+  options        Json?
+  settings       Json?
+  responses      Response[]
+  activeSessions LiveSession[]  @relation("CurrentSlide")
+  createdAt      DateTime       @default(now())
+  updatedAt      DateTime       @updatedAt
+  @@unique([presentationId, order])
+  @@index([presentationId])
+}
+
+model LiveSession {
+  id             String        @id @default(cuid())
+  presentationId String
+  presentation   Presentation  @relation(fields: [presentationId], references: [id], onDelete: Cascade)
+  code           String        @unique
+  status         String        @default("LIVE")
+  currentSlideId String?
+  currentSlide   Slide?        @relation("CurrentSlide", fields: [currentSlideId], references: [id], onDelete: SetNull)
+  showResults    Boolean       @default(false)
+  locked         Boolean       @default(false)
+  questionStartedAt DateTime?
+  participants   Participant[]
+  responses      Response[]
+  startedAt      DateTime      @default(now())
+  endedAt        DateTime?
+  @@index([presentationId])
+}
+
+model Participant {
+  id        String      @id @default(cuid())
+  sessionId String
+  session   LiveSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  name      String
+  score     Int         @default(0)
+  streak    Int         @default(0)
+  responses Response[]
+  joinedAt  DateTime    @default(now())
+  @@index([sessionId])
+}
+
+model Response {
+  id            String      @id @default(cuid())
+  sessionId     String
+  session       LiveSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  participantId String
+  participant   Participant @relation(fields: [participantId], references: [id], onDelete: Cascade)
+  slideId       String
+  slide         Slide       @relation(fields: [slideId], references: [id], onDelete: Cascade)
+  answer        Json
+  isCorrect     Boolean?
+  points        Int         @default(0)
+  responseTimeMs Int?
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+  @@unique([participantId, slideId])
+  @@index([sessionId, slideId])
+}

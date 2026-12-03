@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Explore 17 Java Spring Boot problem statements and register for the Coding Blocks team hackathon.">
+<title>Spring Boot Hackathon | Coding Blocks</title>
+<style>
+:root{color-scheme:light;--paper:#faf9f7;--ink:#201d1b;--muted:#514c48;--line:#ded9d4;--red:#ae3428;--pale:#f7e6e0;--hero:#241e1c}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.55 system-ui,sans-serif}
+a{color:inherit}
+.wrap{width:min(1180px,calc(100% - 48px));margin-inline:auto}
+header{background:#fff;border-bottom:1px solid var(--line)}
+nav,footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:15px}
+nav img{display:block;width:154px;height:auto}
+nav .links{display:flex;align-items:center;gap:24px}
+.button{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;background:var(--red);color:#fff;font-weight:720;border-radius:7px;padding:11px 17px}
+.button:hover{background:#88291f}
+.hero{background:var(--hero);color:#fff;border-bottom:4px solid #db614f}
+.hero .wrap{display:grid;grid-template-columns:1.4fr 0.78fr;align-items:center;gap:48px;padding-block:73px}
+.kicker,.meta,.code-label{font:700 .875rem/1.3 ui-monospace,monospace;letter-spacing:.035em}
+.kicker,.code-label{color:#ffad99}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(3rem,7vw,6.2rem);line-height:.98;letter-spacing:-.075em;margin:15px 0 24px}
+.hero p{color:#ede0d8;font-size:1.125rem;max-width:48ch}
+.hero .button{margin-top:26px;background:#ffab97;color:#241e1c}
+.hero .button:hover{background:#ffd1c5}
+.terminal{border:1px solid #66524b;border-radius:12px;background:#302725;overflow:hidden}
+.code-label{padding:14px 19px;border-bottom:1px solid #66524b}
+pre{font-size:clamp(.75rem,1.25vw,.96rem);padding:14px 18px 20px;line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere}
+.syntax{color:#ffad99}
+main{padding-block:54px 70px}
+h2{font-size:clamp(2rem,4vw,3.45rem);line-height:1.05;letter-spacing:-.06em;margin-bottom:12px}
+.intro p{max-width:76ch;color:var(--muted)}
+.controls{display:flex;flex-wrap:wrap;align-items:end;gap:14px;margin:25px 0 13px}
+.controls label{display:grid;gap:5px;font-weight:650;font-size:.875rem}
+.controls label:first-child{flex:1;min-width:min(100%,235px)}
+input,select{font:inherit;font-size:1rem;color:var(--ink);border:1px solid #9c928b;background:white;border-radius:7px;padding:10px 13px;min-width:0}
+#count{font-size:.875rem;color:var(--muted);margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
+article{border:1px solid var(--line);border-radius:10px;padding:19px;background:#fff;scroll-margin-top:20px}
+article:has(details[open]){grid-column:1/-1;border-color:#ad7669}
+.meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;color:var(--red);margin-bottom:14px}
+h3{font-size:1.28rem;line-height:1.17;letter-spacing:-.028em;margin-bottom:10px}
+article p{color:var(--muted)}
+summary{cursor:pointer;color:var(--red);font-weight:700;margin-top:16px}
+.detail{border-top:1px solid var(--line);margin-top:16px;padding-top:16px;overflow-wrap:anywhere}
+dl{display:grid;grid-template-columns:minmax(175px,1fr) 3fr;gap:12px 18px}
+dt{font-weight:700}
+dd{margin:0;color:var(--muted)}
+.share{color:var(--red);font-weight:650}
+#assignments{margin-bottom:44px}
+#assignments p{color:var(--muted)}
+#team-count{margin-bottom:12px}
+.assignment-table{overflow:auto;max-height:390px;border:1px solid var(--line);border-radius:10px;background:white}
+table{width:100%;border-collapse:collapse;min-width:690px;text-align:left}
+th,td{padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{position:sticky;top:0;background:var(--pale)}
+tbody th{white-space:nowrap}
+td a{color:var(--red);font-weight:650}
+.submission{margin-top:44px;padding:25px;border:1px solid var(--line);border-radius:10px;background:var(--pale)}
+.submission p{color:var(--muted);margin-bottom:16px}
+footer{border-top:1px solid var(--line);background:white}
+:focus-visible{outline:3px solid #ae3428;outline-offset:4px}
+[hidden]{display:none!important}
+@media(max-width:880px){.hero .wrap{gap:22px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.wrap{width:calc(100% - 30px)}.hero .wrap{grid-template-columns:1fr;padding-block:46px}.terminal{margin-top:8px}.grid{grid-template-columns:1fr}nav img{width:116px}dl{grid-template-columns:1fr;gap:3px}dd{margin-bottom:10px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><nav class="wrap" aria-label="Main navigation">
+<a href="./" aria-label="Coding Blocks home"><img src="coding-blocks.webp" alt="Coding Blocks" width="511" height="181"></a>
+<div class="links"><a href="#assignments">Team assignments</a></div>
+</nav></header>
+<section class="hero"><div class="wrap">
+<div><div class="kicker">CODING BLOCKS / TEAM HACKATHON</div><h1>Spring Boot<br>Hackathon</h1>
+<p>Choose from 17 project challenges and build a full-stack application with Java and Spring Boot.</p>
+<a class="button" href="#problems">Explore challenges</a></div>
+<div class="terminal" aria-hidden="true"><div class="code-label">HackathonApplication.java</div><pre><span class="syntax">@SpringBootApplication</span>
+public class HackathonApplication {
+    public static void main(String[] args) {
+        SpringApplication.run(
+            HackathonApplication.class, args
+        );
+    }
+}</pre></div>
+</div></section>
+<main class="wrap">
+<section id="assignments" aria-labelledby="assignment-title">
+<h2 id="assignment-title">Team project assignments</h2>
+<p>Search by student name or team number. Each team builds one project together.</p>
+<div class="controls"><label>Find your team <input id="team-search" type="search" placeholder="Student name or team number"></label></div>
+<p id="team-count" role="status">38 teams</p>
+<div class="assignment-table" tabindex="0" role="region" aria-label="Team project assignments table"><table>
+<thead><tr><th scope="col">Team</th><th scope="col">Team members</th><th scope="col">Team leader</th><th scope="col">Room No.</th><th scope="col">Assigned project</th></tr></thead>
+<tbody id="team-rows"><tr><th scope="row">Team 01</th><td>Diya Kulshrestha, Shyam Saini, Shivam Kumar Gupta, Kunal Gupta</td><td>Diya Kulshrestha</td><td>302</td><td><a href="#ps01">PS01 · GitHub Portfolio Generator</a></td></tr>
+<tr><th scope="row">Team 02</th><td>Mahi Agarwal, Praveen Kumar Sharma, Shreyash Shankar, Yuvraj Jindal</td><td>Mahi Agarwal</td><td>302</td><td><a href="#ps03">PS03 · TypeRace — Multiplayer Typing Arena</a></td></tr>
+<tr><th scope="row">Team 03</th><td>Sejal Rajawat, Uttam Pachauri, Vishal Verma, Akash Pratap Singh</td><td>Sejal Rajawat</td><td>302</td><td><a href="#ps04">PS04 · Live Quiz Arena</a></td></tr>
+<tr><th scope="row">Team 04</th><td>Riya Sharma, Dev Upadhyay, Dwig Yadav, Priyanka Swaraj</td><td>Riya Sharma</td><td>302</td><td><a href="#ps07">PS07 · Solar Website &amp; Lead Engine</a></td></tr>
+<tr><th scope="row">Team 05</th><td>Priyanshi Agarwal, Dev, Aditya Dabas, Akshita Maheshwari</td><td>Priyanshi Agarwal</td><td>302</td><td><a href="#ps10">PS10 · TeamUp — Hackathon Teammate Matching</a></td></tr>
+<tr><th scope="row">Team 06</th><td>Anshika Garg, Abhishek Chauhan, Mohan Sharma, Mayank</td><td>Anshika Garg</td><td>302</td><td><a href="#ps13">PS13 · Custom Occasion Page Generator</a></td></tr>
+<tr><th scope="row">Team 07</th><td>Lavanya, Sachin Kumar, Adarsh Katara, Piyush Singhal</td><td>Lavanya</td><td>302</td><td><a href="#ps15">PS15 · The Angaar Labs Studio Website</a></td></tr>
+<tr><th scope="row">Team 08</th><td>Bhoomi Varshney, Rohit Chauhan, Aryan Kumar, Vansh</td><td>Bhoomi Varshney</td><td>302</td><td><a href="#ps02">PS02 · Online Chess Arena with AI</a></td></tr>
+<tr><th scope="row">Team 09</th><td>Priya Sharma, Unnati Agarwal, Yash Shukla, Abhay Singh</td><td>Priya Sharma</td><td>302</td><td><a href="#ps05">PS05 · Bike Taxi Dispatch Platform</a></td></tr>
+<tr><th scope="row">Team 10</th><td>Anjali Kumari, Rishabh Bansal, Parth Gupta, Harshit Gautam</td><td>Anjali Kumari</td><td>302</td><td><a href="#ps06">PS06 · Synced Listening Rooms</a></td></tr>
+<tr><th scope="row">Team 11</th><td>Anushka Gupta, Anmol Shukla, Shrikant Sharma, Sahil Kumar</td><td>Anushka Gupta</td><td>302</td><td><a href="#ps08">PS08 · AutoDev — Reviewed AI Code Changes</a></td></tr>
+<tr><th scope="row">Team 12</th><td>Payal, Pushkar Goyal, Prabhat Singh, Radhika Gupta</td><td>Payal</td><td>302</td><td><a href="#ps09">PS09 · AI Investor Pitch Arena</a></td></tr>
+<tr><th scope="row">Team 13</th><td>Shreya Singh, Mitali Singh, Aditya Gupta, Mayank Gupta</td><td>Shreya Singh</td><td>302</td><td><a href="#ps11">PS11 · Munim AI — Voice-Note Khata</a></td></tr>
+<tr><th scope="row">Team 14</th><td>Saniya, Sahil Chaudhary, Manav Gupta, Shivam Jha</td><td>Saniya</td><td>302</td><td><a href="#ps12">PS12 · Fractional Real Estate Investment Portal</a></td></tr>
+<tr><th scope="row">Team 15</th><td>Poorvi Agrawal, Rachit Sharma, Meenakshi, Kashish Pratap Singh</td><td>Poorvi Agrawal</td><td>302</td><td><a href="#ps14">PS14 · Focus Mode Dashboard</a></td></tr>
+<tr><th scope="row">Team 16</th><td>Samriddhi Bansal, Kajal Saraswat, Kushagra Kansal, Aakarsh Kashyap</td><td>Samriddhi Bansal</td><td>302</td><td><a href="#ps16">PS16 · Browser Overlay Detection Dashboard</a></td></tr>
+<tr><th scope="row">Team 17</th><td>Vaishnavi Pandey, Shivam Gautam, Aryan Naithani, Medhavi Chaubey</td><td>Vaishnavi Pandey</td><td>302</td><td><a href="#ps17">PS17 · E-commerce Project Generator</a></td></tr>
+<tr><th scope="row">Team 18</th><td>Mahak Kushwah, Mohit Ratnani, Shaurya Pratap Singh, Aman Kumar Pandey</td><td>Mahak Kushwah</td><td>302</td><td><a href="#ps01">PS01 · GitHub Portfolio Generator</a></td></tr>
+<tr><th scope="row">Team 19</th><td>Nidhi, Ismail Siddiqui, Piyush Gupta, Abhay Tarkar</td><td>Nidhi</td><td>302</td><td><a href="#ps03">PS03 · TypeRace — Multiplayer Typing Arena</a></td></tr>
+<tr><th scope="row">Team 20</th><td>Palak Sharma, Priyansu, Avneet Singh Dang, Jatin Sharma</td><td>Palak Sharma</td><td>304</td><td><a href="#ps04">PS04 · Live Quiz Arena</a></td></tr>
+<tr><th scope="row">Team 21</th><td>Kavya Agarwal, Prayag Sharma, Uttam Singh, Kanak Pratap Singh</td><td>Kavya Agarwal</td><td>304</td><td><a href="#ps07">PS07 · Solar Website &amp; Lead Engine</a></td></tr>
+<tr><th scope="row">Team 22</th><td>Upasana Porwal, Khushi Sharma, Ankit Gupta, Dhairya Bhatnagar</td><td>Upasana Porwal</td><td>304</td><td><a href="#ps10">PS10 · TeamUp — Hackathon Teammate Matching</a></td></tr>
+<tr><th scope="row">Team 23</th><td>Vaishnavi Maheshwari, Shikhar Verma, Dev Kumar Tarkar, Tanuj Bansal</td><td>Vaishnavi Maheshwari</td><td>304</td><td><a href="#ps13">PS13 · Custom Occasion Page Generator</a></td></tr>
+<tr><th scope="row">Team 24</th><td>Aaradhya Rawat, Prabhat Pandey, Aadya Singh, Kaushal Kumar</td><td>Aaradhya Rawat</td><td>304</td><td><a href="#ps15">PS15 · The Angaar Labs Studio Website</a></td></tr>
+<tr><th scope="row">Team 25</th><td>Payal Agrawal, Alkesh Patel, Dhruv Sharma, Vaibhav Agrawal</td><td>Payal Agrawal</td><td>304</td><td><a href="#ps02">PS02 · Online Chess Arena with AI</a></td></tr>
+<tr><th scope="row">Team 26</th><td>Jyoti Kumari, Ankit Patel, Rahul, Piyush Pandey</td><td>Jyoti Kumari</td><td>304</td><td><a href="#ps05">PS05 · Bike Taxi Dispatch Platform</a></td></tr>
+<tr><th scope="row">Team 27</th><td>Aditi Agarwal, Aryan Agarwal, Bhoomi Gupta, Rahul Chaudhary</td><td>Aditi Agarwal</td><td>304</td><td><a href="#ps06">PS06 · Synced Listening Rooms</a></td></tr>
+<tr><th scope="row">Team 28</th><td>Palak Sharma, Rudraksh Mishra, Bhavya Jain, Krishna Agarwal</td><td>Palak Sharma</td><td>304</td><td><a href="#ps08">PS08 · AutoDev — Reviewed AI Code Changes</a></td></tr>
+<tr><th scope="row">Team 29</th><td>Suhani, Udit Bhatt, Parth Gupta, Harsh Chaudhary</td><td>Suhani</td><td>304</td><td><a href="#ps09">PS09 · AI Investor Pitch Arena</a></td></tr>
+<tr><th scope="row">Team 30</th><td>Ishita Goyal, Khushi Devi, Jagesh Goyal, Bhavishya Goyal</td><td>Ishita Goyal</td><td>304</td><td><a href="#ps11">PS11 · Munim AI — Voice-Note Khata</a></td></tr>
+<tr><th scope="row">Team 31</th><td>Manisha Gautam, Ravi Kumar, Vansh Verma, Ishaan Rastogi</td><td>Manisha Gautam</td><td>304</td><td><a href="#ps12">PS12 · Fractional Real Estate Investment Portal</a></td></tr>
+<tr><th scope="row">Team 32</th><td>Ritika, Anushka Chaturvedi, Akhil Pratap Singh, Dheeraj Yadav</td><td>Ritika</td><td>304</td><td><a href="#ps14">PS14 · Focus Mode Dashboard</a></td></tr>
+<tr><th scope="row">Team 33</th><td>Mehek Sethi, Jayant Kumar, Ayush Kumar Tiwary, Harshal Gautam</td><td>Mehek Sethi</td><td>304</td><td><a href="#ps16">PS16 · Browser Overlay Detection Dashboard</a></td></tr>
+<tr><th scope="row">Team 34</th><td>Vanshika Gupta, Ayush Anand, Raushan Kumar, Ronak Porwal</td><td>Vanshika Gupta</td><td>304</td><td><a href="#ps17">PS17 · E-commerce Project Generator</a></td></tr>
+<tr><th scope="row">Team 35</th><td>Monika Chanchal, Raghav Bansal, Kanishk Singhal, Ashish Agarwal</td><td>Monika Chanchal</td><td>304</td><td><a href="#ps01">PS01 · GitHub Portfolio Generator</a></td></tr>
+<tr><th scope="row">Team 36</th><td>Meenakshi Gupta, Himanshu, Prince Soni, Rinku</td><td>Meenakshi Gupta</td><td>304</td><td><a href="#ps03">PS03 · TypeRace — Multiplayer Typing Arena</a></td></tr>
+<tr><th scope="row">Team 37</th><td>Palak Bindal, Aryan Kumar, Abhyuday Singh, Suraj</td><td>Palak Bindal</td><td>304</td><td><a href="#ps04">PS04 · Live Quiz Arena</a></td></tr>
+<tr><th scope="row">Team 38</th><td>Khushi Agarwal, Rahul, Arunesh Jaitly</td><td>Khushi Agarwal</td><td>304</td><td><a href="#ps07">PS07 · Solar Website &amp; Lead Engine</a></td></tr></tbody>
+</table></div></section>
+<section id="problems" aria-labelledby="catalog-title">
+<div class="intro"><h2 id="catalog-title">Problem statements</h2><p>Compare the briefs by domain, then open a challenge for its requirements, suggested stack, data model and demo checklist.</p></div>
+<div class="controls"><label>Search challenges <input id="search" type="search" placeholder="Search by title or problem ID"></label>
+<label>Domain <select id="domain"><option value="">All domains</option><option>AI Applications</option><option>Developer Tools</option><option>Platforms</option><option>Real-time</option><option>Web &amp; Business</option></select></label></div>
+<p id="count" role="status">17 challenges</p>
+<div class="grid">
+      <article id="ps01" data-category="Developer Tools">
+        <div class="meta"><span>PS01</span><span>Developer Tools</span></div>
+        <h3>GitHub Portfolio Generator</h3><p>Generate a public portfolio and one-page résumé PDF from a GitHub username.</p>
+        <details><summary>View problem statement</summary>
+          <div class="detail"><p><strong>Difficulty</strong> · Intermediate–Advanced<br><strong>Roles</strong> · Visitor, Creator, Admin</p><dl><dt>What to build</dt><dd>Fetch paginated public repositories, languages and selected READMEs. Rank six featured repositories with a documented score. Stream progress and generate validated AI copy with an offline fallback.</dd><dt>Additional requirements</dt><dd>Give creators a live editor with reorder, hide and custom projects, three original templates, unique slugs and publish controls. Cache GitHub snapshots and preserve field-level edits on resync.</dd><dt>Suggested Spring Boot stack</dt><dd>Spring MVC REST + SSE, Spring Cache with Caffeine or Redis, Spring Data JPA, GitHub REST API, PDFBox.</dd><dt>Data model</dt><dd>User, GitHubSnapshot, Portfolio, Project, Template</dd><dt>Example API and event routes</dt><dd>POST /api/portfolios/generate; GET /api/jobs/{id}/events; PATCH /api/portfolios/{id}; GET /u/{slug}/resume.pdf</dd><dt>Demo checklist</dt><dd>Generate, edit and publish a portfolio. Resync while cached and show that the manual edits survive. Download its résumé.</dd></dl>
+          <a class="share" href="#ps01">Link to this challenge</a></div>
+        </details>
+      </article>
+
+      <article id="ps02" data-category="Real-time">
+        <div class="meta"><span>PS02</span><span>Real-time</span></div>
+        <h3>Online Chess Arena with AI</h3><p>Run rated online chess matches and let players review their games or practise against an engine.</p>
+        <details><summary>View problem statement</summary>
+          <div class="detail"><p><strong>Difficulty</strong> · Advanced<br><strong>Roles</strong> · Player, Spectator, Admin</p><dl><dt>What to build</dt><dd>Match players by rating and time control. Validate legal moves and finish conditions on the server. Keep authoritative clocks, restore state on reconnect and update Elo once.</dd><dt>Additional requirements</dt><dd>Offer six Stockfish practice levels, a per-move evaluation chart, profiles and PGN export. Use original board styling and artwork.</dd><dt>Suggested Spring Boot stack</dt><dd>Spring WebSocket/STOMP, chesslib or equivalent, Spring Security, Spring Data JPA, Stockfish integration.</dd><dt>Data model</dt><dd>Player, Match, Move, ClockState, RatingHistory, Analysis</dd><dt>Example API and event routes</dt><dd>POST /api/matchmaking; GET /api/games/{id}; /app/games/{id}/move; /topic/games/{id}</dd><dt>Demo checklist</dt><dd>Play across two clients, reconnect midgame and show a timed finish, an Elo update and a replay.</dd></dl>
+          <a class="share" href="#ps02">Link to this challenge</a></div>
+        </details>
+      </article>
+
+      <article id="ps03" data-category="Real-time">
+        <div class="meta"><span>PS03</span><span>Real-time</span></div>
+        <h3>TypeRace — Multiplayer Typing Arena</h3><p>Race up to eight people on the same passage with live standings and server-calculated typing scores.</p>
+        <details><summary>View problem statement</summary>
+          <div class="detail"><p><strong>Difficulty</strong> · Intermediate–Advanced<br><strong>Roles</strong> · Racer, Guest, Admin</p><dl><dt>What to build</dt><dd>Build public matchmaking and private invite rooms. Synchronise countdowns, reveal the text at start and reconstruct typing from bounded input batches.</dd><dt>Additional requirements</dt><dd>Calculate WPM and accuracy from server session timing. Handle disconnects and unfinished races. Flag impossible input patterns for review. Include passage modes, profile trends and time-window leaderboards.</dd><dt>Suggested Spring Boot stack</dt><dd>Spring WebSocket/STOMP, TaskScheduler, Spring Data JPA, Bean Validation.</dd><dt>Data model</dt><dd>Racer, Passage, Room, Race, RaceResult</dd><dt>Example API and event routes</dt><dd>POST /api/rooms; POST /api/rooms/{code}/join; /app/races/{id}/input; GET /api/leaderboards</dd><dt>Demo checklist</dt><dd>Race from two clients, submit an invalid burst and show the result and leaderboard.</dd></dl>
+          <a class="share" href="#ps03">Link to this challenge</a></div>
+        </details>
+      </article>
+
+      <article id="ps04" data-category="Real-time">
+        <div class="meta"><span>PS04</span><span>Real-time</span></div>
+        <h3>Live Quiz Arena</h3><p>Host a live classroom quiz with PIN and QR joining, timed questions and a real-time leaderboard.</p>
+        <details><summary>View problem statement</summary>
+          <div class="detail"><p><strong>Difficulty</strong> · Intermediate–Advanced<br><strong>Roles</strong> · Host, Player, Admin</p><dl><dt>What to build</dt><dd>Support quiz authoring for MCQ, true/false, text answers and polls. Generate draft questions from a topic or uploaded PDF and validate them before use.</dd><dt>Additional requirements</dt><dd>Provide a projector view and a separate player view. Drive phases and deadlines on the server. Accept one answer per player per question, restore sessions after reconnect and export a CSV report.</dd><dt>Suggested Spring Boot stack</dt><dd>Spring WebSocket/STOMP, TaskScheduler, Spring Data JPA, PDFBox, optional LLM integration.</dd><dt>Data model</dt><dd>Quiz, Question, GameSession, Participant, Answer</dd><dt>Example API and event routes</dt><dd>POST /api/quizzes; POST /api/games; POST /api/games/{pin}/join; /app/games/{id}/answer; GET /api/games/{id}/report.csv</dd><dt>Demo checklist</dt><dd>Host a quiz, join from two clients, reconnect mid-round and download the report.</dd></dl>
+          <a class="share" href="#ps04">Link to this challenge</a></div>
+        </details>
+      </article>
+
+      <article id="ps05" data-category="Platforms">
+        <div class="meta"><span>PS05</span><span>Platforms</span></div>
+        <h3>Bike Taxi Dispatch Platform</h3><p>Build a bike-taxi booking simulation with fare estimates, dispatch and ride tracking.</p>
+        <details><summary>View problem statement</summary>
+          <div class="detail"><p><strong>Difficulty</strong> · Advanced<br><strong>Roles</strong> · Rider, Captain, Admin</p><dl><dt>What to build</dt><dd>Approve captains, stream their locations, show pickup and destination routes, and estimate fares using distance and configurable surge. Offer trips to nearby captains with expiry.</dd><dt>Additional requirements</dt><dd>Assign each ride and captain atomically, enforce ride states with OTP start and post wallet entries once. Include a captain simulator, history, earnings and an admin view.</dd><dt>Suggested Spring Boot stack</dt><dd>Spring WebSocket/STOMP, Spring Data JPA, PostgreSQL, map provider or route fixtures, transactional ledger.</dd><dt>Data model</dt><dd>Rider, Captain, Location, Ride, DispatchOffer, LedgerEntry</dd><dt>Example API and event routes</dt><dd>POST /api/fares/estimate; POST /api/rides; POST /api/rides/{id}/accept; POST /api/rides/{id}/start</dd><dt>Demo checklist</dt><dd>Simulate two captains accepting one ride at once, complete the ride and verify a single ledger settlement.</dd></dl>
+          <a class="share" href="#ps05">Link to this challenge</a></div>
+        </details>
+      </article>
+
+      <article id="ps06" data-category="Real-time">
+        <div class="meta"><span>PS06</span><span>Real-time</span></div>
+        <h3>Synced Listening Rooms</h3><p>Listen together using a shared queue of tracks licensed for the demo.</p>
+        <details><summary>View problem statement</summary>
+          <div class="detail"><p><strong>Difficulty</strong> · Advanced<br><strong>Roles</strong> · Host, DJ, Listener, Admin</p><dl><dt>What to build</dt><dd>Create invite rooms with presence and server-enforced roles. Broadcast playback state with timestamps and sequence numbers. Estimate clock offset, correct drift and restore playback for late joins.</dd><dt>Additional requirements</dt><dd>Support collaborative queues, vote-to-skip, automatic advance and host handover. Display per-client drift and account for browser autoplay permission.</dd><dt>Suggested Spring Boot stack</dt><dd>Spring WebSocket/STOMP, TaskScheduler, Spring Data JPA, browser audio APIs.</dd><dt>Data model</dt><dd>Room, Member, Track, QueueItem, PlaybackState, Vote</dd><dt>Example API and event routes</dt><dd>POST /api/rooms; POST /api/rooms/{id}/queue; /app/rooms/{id}/playback; /topic/rooms/{id}</dd><dt>Demo checklist</dt><dd>Sync two devices through play, pause, seek and late join, then demonstrate skip voting.</dd></dl>
+          <a class="share" href="#ps06">Link to this challenge</a></div>
+        </details>
+      </article>
+
+      <article id="ps07" data-category="Web &amp; Business">
+        <div class="meta"><span>PS07</span><span>Web &amp; Business</span></div>
+        <h3>Solar Website &amp; Lead Engine</h3><p>Help a rooftop-solar provider estimate system sizes and turn visits into qualified leads.</p>
+        <details><summary>View problem statement</summary>
+          <div class="detail"><p><strong>Difficulty</strong> · Intermediate–Advanced<br><strong>Roles</strong> · Visitor, Sales, Admin</p><dl><dt>What to build</dt><dd>Build responsive marketing, service and project pages. Let users mark a roof polygon and estimate area, panel count, energy generation, cost and savings from configurable inputs.</dd><dt>Additional requirements</dt><dd>Store estimate snapshots with leads, protect the form against spam and give sales a searchable pipeline. Add a small CMS and crawlable pages with a sitemap.</dd><dt>Suggested Spring Boot stack</dt><dd>Spring MVC + Thymeleaf, Spring Security, Spring Data JPA, Bean Validation, mapping provider.</dd><dt>Data model</dt><dd>RoofEstimate, PricingRule, Lead, PipelineStage, ContentPage</dd><dt>Example API and event routes</dt><dd>POST /api/estimates; POST /api/leads; PATCH /api/leads/{id}/stage; GET /sitemap.xml</dd><dt>Demo checklist</dt><dd>Draw a roof, submit an estimate-backed lead and move it through the sales pipeline.</dd></dl>
+          <a class="share" href="#ps07">Link to this challenge</a></div>
+        </details>
+      </article>
+
+      <article id="ps08" data-category="Developer Tools">
+        <div class="meta"><span>PS08</span><span>Developer Tools</span></div>
+        <h3>AutoDev — Reviewed AI Code Changes</h3><p>Turn tasks from a repository you own into reviewed pull requests for routine application changes.</p>
+        <details><summary>View problem statement</summary>
+          <div class="detail"><p><strong>Difficulty</strong> · Advanced<br><strong>Roles</strong> · Owner, Reviewer, Admin</p><dl><dt>What to build</dt><dd>Validate tasks.json, order tasks by priority and prerequisites, and avoid duplicate runs for the same task. Generate a bounded structured patch and show the proposed diff.</dd><dt>Additional requirements</dt><dd>Check the approved project in an isolated workspace with a fixed Maven test command, limits and logs. Provide a dry run, manual approval before pushing, a kill switch and run history.</dd><dt>Suggested Spring Boot stack</dt><dd>Spring Batch or TaskScheduler, Spring Data JPA, JSON Schema validation, GitHub API, SSE.</dd><dt>Data model</dt><dd>Project, Task, Run, Patch, Approval</dd><dt>Example API and event routes</dt><dd>POST /api/projects/{id}/runs; GET /api/runs/{id}/events; POST /api/runs/{id}/approve</dd><dt>Demo checklist</dt><dd>Run a routine feature task on a demo repository, show the test output and approve a draft pull request.</dd></dl>
+          <a class="share" href="#ps08">Link to this challenge</a></div>
+        </details>
+      </article>
+
+      <article id="ps09" data-category="AI Applications">
+        <div class="meta"><span>PS09</span><span>AI Applications</span></div>
+        <h3>AI Investor Pitch Arena</h3><p>Pitch to five original AI investor personas in a live educational negotiation simulation.</p>
+        <details><summary>View problem statement</summary>
+          <div class="detail"><p><strong>Difficulty</strong> · Advanced<br><strong>Roles</strong> · Founder, Host, Audience, Admin</p><dl><dt>What to build</dt><dd>Capture founder metrics and extract editable pitch details from a PDF. Orchestrate fair turns and follow-ups, record private assessments and broadcast the audience stage.</dd><dt>Additional requirements</dt><dd>Validate offers, deadlines and counteroffers server-side. Calculate valuation, dilution and royalty scenarios in Java. Produce a scorecard with moderated feedback and deal history.</dd><dt>Suggested Spring Boot stack</dt><dd>Spring WebSocket/STOMP or SSE, Spring Data JPA, structured LLM output, PDFBox, BigDecimal.</dd><dt>Data model</dt><dd>Startup, Pitch, Persona, Offer, AudienceVote, Scorecard</dd><dt>Example API and event routes</dt><dd>POST /api/pitches; POST /api/pitches/{id}/offers; POST /api/offers/{id}/counter; GET /api/pitches/{id}/scorecard</dd><dt>Demo checklist</dt><dd>Upload a pitch, run live questions and counteroffers, then export the scorecard.</dd></dl>
+          <a class="share" href="#ps09">Link to this challenge</a></div>
+        </details>
+      </article>
+
+      <article id="ps10" data-category="Platforms">
+        <div class="meta"><span>PS10</span><span>Platforms</span></div>
+        <h3>TeamUp — Hackathon Teammate Matching</h3><p>Match participants with complementary skills and availability inside each hackathon.</p>
+        <details><summary>View problem statement</summary>
+          <div class="detail"><p><strong>Difficulty</strong> · Intermediate–Advanced<br><strong>Roles</strong> · Participant, Captain, Admin</p><dl><dt>What to build</dt><dd>Collect profiles and skills, rank candidates with an explanation and support likes and passes by touch, mouse or keyboard.</dd><dt>Additional requirements</dt><dd>Create exactly one match from mutual likes. Provide chat, team invitations, captain transfer and atomic team-size enforcement. Keep block and report controls available.</dd><dt>Suggested Spring Boot stack</dt><dd>Spring Security, Spring Data JPA, PostgreSQL unique constraints, Spring WebSocket/STOMP.</dd><dt>Data model</dt><dd>Profile, Event, Swipe, Match, Message, Team, Invitation</dd><dt>Example API and event routes</dt><dd>GET /api/events/{id}/candidates; POST /api/swipes; POST /api/teams/{id}/invitations; /app/matches/{id}/chat</dd><dt>Demo checklist</dt><dd>Create a mutual match, exchange messages and show that concurrent invites cannot overfill a team.</dd></dl>
+          <a class="share" href="#ps10">Link to this challenge</a></div>
+        </details>
+      </article>
+
+      <article id="ps11" data-category="AI Applications">
+        <div class="meta"><span>PS11</span><span>AI Applications</span></div>
+        <h3>Munim AI — Voice-Note Khata</h3><p>Turn Hindi, Hinglish and English voice notes or texts into a shopkeeper’s ledger entries.</p>
+        <details><summary>View problem statement</summary>
+          <div class="detail"><p><strong>Difficulty</strong> · Advanced<br><strong>Roles</strong> · Shop Owner</p><dl><dt>What to build</dt><dd>Use a WhatsApp webhook or fixture adapter with allowlisted senders and message deduplication. Transcribe audio and extract structured intents. Compare parsed amounts and confirm ambiguous names or values before writing.</dd><dt>Additional requirements</dt><dd>Store money in a transactional ledger with compensating entries for undo. Add a contact dashboard, balances and an audit view for transcripts and confirmation status.</dd><dt>Suggested Spring Boot stack</dt><dd>Spring MVC webhooks, Spring Data JPA, Spring Security, Whisper adapter, structured LLM output.</dd><dt>Data model</dt><dd>Contact, InboundMessage, Transcript, PendingConfirmation, LedgerEntry</dd><dt>Example API and event routes</dt><dd>POST /api/webhooks/whatsapp; GET /api/contacts/{id}/ledger; POST /api/ledger/{id}/reverse</dd><dt>Demo checklist</dt><dd>Replay duplicate messages, confirm an ambiguous amount and reverse the original entry with an auditable trail.</dd></dl>
+          <a class="share" href="#ps11">Link to this challenge</a></div>
+        </details>
+      </article>
+
+      <article id="ps12" data-category="Platforms">
+        <div class="meta"><span>PS12</span><span>Platforms</span></div>
+        <h3>Fractional Real Estate Investment Portal</h3><p>Simulate fractional property listings, funding and sale payouts with demo funds.</p>
+        <details><summary>View problem statement</summary>
+          <div class="detail"><p><strong>Difficulty</strong> · Advanced<br><strong>Roles</strong> · Investor, Broker, Admin</p><dl><dt>What to build</dt><dd>Give brokers a listing workflow, admins an approval queue and investors a searchable marketplace and portfolio. Enforce valid property states and an atomic cap on units sold.</dd><dt>Additional requirements</dt><dd>Use a mock wallet and an auditable ledger. Compute ownership and round sale payouts deterministically. Make funding and payout requests idempotent.</dd><dt>Suggested Spring Boot stack</dt><dd>Spring Security, Spring Data JPA, PostgreSQL transactions, BigDecimal.</dd><dt>Data model</dt><dd>Property, Investment, Holding, Wallet, LedgerEntry, Payout</dd><dt>Example API and event routes</dt><dd>POST /api/properties; POST /api/properties/{id}/investments; POST /api/properties/{id}/sale; GET /api/portfolio</dd><dt>Demo checklist</dt><dd>Race two purchases for the last units, then settle a mock sale and reconcile the payouts.</dd></dl>
+          <a class="share" href="#ps12">Link to this challenge</a></div>
+        </details>
+      </article>
+
+      <article id="ps13" data-category="Web &amp; Business">
+        <div class="meta"><span>PS13</span><span>Web &amp; Business</span></div>
+        <h3>Custom Occasion Page Generator</h3><p>Generate a shareable birthday or anniversary page from a message, photos and a theme.</p>
+        <details><summary>View problem statement</summary>
+          <div class="detail"><p><strong>Difficulty</strong> · Intermediate–Advanced<br><strong>Roles</strong> · Creator, Viewer, Admin</p><dl><dt>What to build</dt><dd>Provide an occasion wizard with Hindi, Hinglish and English copy. Validate media type and size and offer three distinct original templates with mobile layouts and reduced-motion support.</dd><dt>Additional requirements</dt><dd>Publish to unique URLs with a QR share kit. Let creators edit, duplicate, unpublish and delete pages from a private dashboard.</dd><dt>Suggested Spring Boot stack</dt><dd>Spring MVC + Thymeleaf, Spring Data JPA, multipart uploads, object storage or local demo storage, ZXing.</dd><dt>Data model</dt><dd>Creator, OccasionPage, Media, Template, PageView</dd><dt>Example API and event routes</dt><dd>POST /api/pages; POST /api/pages/{id}/media; POST /api/pages/{id}/publish; GET /p/{slug}</dd><dt>Demo checklist</dt><dd>Create and publish a page, change its theme without losing content, and scan the QR on a second device.</dd></dl>
+          <a class="share" href="#ps13">Link to this challenge</a></div>
+        </details>
+      </article>
+
+      <article id="ps14" data-category="Developer Tools">
+        <div class="meta"><span>PS14</span><span>Developer Tools</span></div>
+        <h3>Focus Mode Dashboard</h3><p>Start and stop a voluntary focus session from a browser dashboard paired with a local companion.</p>
+        <details><summary>View problem statement</summary>
+          <div class="detail"><p><strong>Difficulty</strong> · Advanced<br><strong>Roles</strong> · User, Admin</p><dl><dt>What to build</dt><dd>Support one desktop OS with a visible agent and explicit pairing. Show which apps are covered before starting and keep the browser, agent and essential system features accessible.</dd><dt>Additional requirements</dt><dd>Use a fixed set of consented actions such as hiding supported distractions or showing reminders. Include a countdown, local stop control, expiry, recovery after connection loss and session history.</dd><dt>Suggested Spring Boot stack</dt><dd>Spring Boot REST, Spring Security, Spring Data JPA, Java companion for one OS.</dd><dt>Data model</dt><dd>User, DevicePairing, FocusPolicy, FocusSession</dd><dt>Example API and event routes</dt><dd>POST /api/devices/pair; POST /api/focus-sessions; POST /api/focus-sessions/{id}/stop; GET /api/focus-sessions</dd><dt>Demo checklist</dt><dd>Pair the agent, begin a timed session, stop it locally and show that normal operation is restored.</dd></dl>
+          <a class="share" href="#ps14">Link to this challenge</a></div>
+        </details>
+      </article>
+
+      <article id="ps15" data-category="Web &amp; Business">
+        <div class="meta"><span>PS15</span><span>Web &amp; Business</span></div>
+        <h3>The Angaar Labs Studio Website</h3><p>Build an original portfolio site for a web development studio with case studies and a project inquiry form.</p>
+        <details><summary>View problem statement</summary>
+          <div class="detail"><p><strong>Difficulty</strong> · Intermediate<br><strong>Roles</strong> · Visitor, CMS Admin</p><dl><dt>What to build</dt><dd>Design responsive home, services, work, about and contact pages. Add a signature hero, reusable design tokens, filterable work and case-study pages.</dd><dt>Additional requirements</dt><dd>Store validated project inquiries and show submission feedback. Allow an admin to manage case studies. Check keyboard navigation, mobile layouts and reduced motion.</dd><dt>Suggested Spring Boot stack</dt><dd>Spring MVC + Thymeleaf, Spring Security, Spring Data JPA, Bean Validation.</dd><dt>Data model</dt><dd>CaseStudy, Service, Inquiry, Admin</dd><dt>Example API and event routes</dt><dd>GET /work; GET /work/{slug}; POST /api/inquiries; POST /api/admin/case-studies</dd><dt>Demo checklist</dt><dd>Filter the portfolio, open a case study and submit an inquiry visible in the admin view.</dd></dl>
+          <a class="share" href="#ps15">Link to this challenge</a></div>
+        </details>
+      </article>
+
+      <article id="ps16" data-category="Developer Tools">
+        <div class="meta"><span>PS16</span><span>Developer Tools</span></div>
+        <h3>Browser Overlay Detection Dashboard</h3><p>Flag suspicious overlays inside a controlled demo exam and show the evidence for human review.</p>
+        <details><summary>View problem statement</summary>
+          <div class="detail"><p><strong>Difficulty</strong> · Advanced<br><strong>Roles</strong> · Candidate, Proctor, Admin</p><dl><dt>What to build</dt><dd>Let admins configure exams and assign participants. Show a monitoring notice and collect only first-party page integrity signals, such as visibility changes or unexpected elements in the demo exam DOM.</dd><dt>Additional requirements</dt><dd>Batch signals, score severity server-side and broadcast updates to authorised proctors. Include timelines, review notes and synthetic load tests for 500 sessions. Treat signals as review cues.</dd><dt>Suggested Spring Boot stack</dt><dd>Spring WebSocket/STOMP, Spring Security, Spring Data JPA, optional Redis, browser MutationObserver.</dd><dt>Data model</dt><dd>Exam, ExamAssignment, Session, Signal, Flag, Review</dd><dt>Example API and event routes</dt><dd>POST /api/exams; POST /api/sessions/{id}/signals; /topic/exams/{id}/flags; PATCH /api/flags/{id}/review</dd><dt>Demo checklist</dt><dd>Trigger a synthetic overlay and a benign DOM change. Show flag scoring, review status and load-test results.</dd></dl>
+          <a class="share" href="#ps16">Link to this challenge</a></div>
+        </details>
+      </article>
+
+      <article id="ps17" data-category="Developer Tools">
+        <div class="meta"><span>PS17</span><span>Developer Tools</span></div>
+        <h3>E-commerce Project Generator</h3><p>Generate a runnable Java Spring Boot storefront from a module selection and download it as a ZIP.</p>
+        <details><summary>View problem statement</summary>
+          <div class="detail"><p><strong>Difficulty</strong> · Advanced<br><strong>Roles</strong> · Builder, Admin</p><dl><dt>What to build</dt><dd>Offer at least six modules with dependency resolution, including products, accounts, cart, orders, checkout and admin. Validate selections and show why prerequisites are required.</dd><dt>Additional requirements</dt><dd>Render a Maven project with controllers, services, persistence models, storefront templates, sample data and commented environment settings. Wire demo checkout end to end and package the project on demand.</dd><dt>Suggested Spring Boot stack</dt><dd>Spring Boot, Spring MVC, Spring Data JPA, FreeMarker or equivalent templating, ZipOutputStream, Maven.</dd><dt>Data model</dt><dd>Build, Module, ModuleDependency, GenerationJob, Artifact</dd><dt>Example API and event routes</dt><dd>GET /api/modules; POST /api/builds; POST /api/builds/{id}/generate; GET /api/builds/{id}/zip</dd><dt>Demo checklist</dt><dd>Download and run a generated store, then complete browse, add-to-cart, order and mock payment.</dd></dl>
+          <a class="share" href="#ps17">Link to this challenge</a></div>
+        </details>
+      </article></div>
+</section>
+<section class="submission" aria-labelledby="submit-title">
+<h2 id="submit-title">Project submission</h2>
+<p>Once your team has completed its project, submit it using the Google Form.</p>
+<a class="button" href="https://forms.gle/e6qTXB8mcvGU1k9r6" target="_blank" rel="noopener noreferrer">Submit your project</a>
+</section>
+</main>
+<footer><div class="wrap"><span>© Coding Blocks</span></div></footer>
+<script>
+const teamSearch = document.querySelector('#team-search');
+const teamRows = Array.from(document.querySelectorAll('#team-rows tr'));
+teamSearch.addEventListener('input', () => {
+  const query = teamSearch.value.toLowerCase().trim().replace(/^team\s+/, '');
+  let visible = 0;
+  for (const row of teamRows) {
+    const teamNumber = Number(row.cells[0].textContent.replace('Team ', ''));
+    const matches = /^\d+$/.test(query)
+      ? teamNumber === Number(query)
+      : row.textContent.toLowerCase().includes(query);
+    row.hidden = !matches;
+    visible += Number(matches);
+  }
+  document.querySelector('#team-count').textContent = visible
+    ? visible + (visible === 1 ? ' team' : ' teams')
+    : 'No matching teams.';
+});
+document.querySelector('#team-rows').addEventListener('click', event => {
+  if (event.target.closest('a')?.hash === location.hash) revealLinkedProblem();
+});
+const search = document.querySelector('#search');
+const domain = document.querySelector('#domain');
+const cards = Array.from(document.querySelectorAll('article'));
+const count = document.querySelector('#count');
+function filter() {
+  const query = search.value.trim().toLowerCase();
+  let visible = 0;
+  for (const card of cards) {
+    const matches = card.textContent.toLowerCase().includes(query) &&
+      (!domain.value || card.dataset.category === domain.value);
+    card.hidden = !matches;
+    visible += Number(matches);
+  }
+  count.textContent = visible ? visible + (visible === 1 ? ' challenge' : ' challenges') : 'No matching challenges. Try another search or domain.';
+}
+function revealLinkedProblem() {
+  const linked = cards.find(card => '#' + card.id === location.hash);
+  if (!linked) return;
+  if (linked.hidden) {
+    search.value = '';
+    domain.value = '';
+    filter();
+  }
+  linked.querySelector('details').open = true;
+  linked.scrollIntoView({block: 'start'});
+}
+for (const card of cards) {
+  const detail = card.querySelector('details');
+  detail.addEventListener('toggle', () => {
+    if (!detail.open) return;
+    for (const other of document.querySelectorAll('details[open]')) {
+      if (other !== detail) other.open = false;
+    }
+  });
+}
+search.addEventListener('input', filter);
+domain.addEventListener('change', filter);
+window.addEventListener('hashchange', revealLinkedProblem);
+revealLinkedProblem();
+</script>
+</body>
+</html>

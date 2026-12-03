@@ -1,0 +1,457 @@
+[
+  {
+    "team": 1,
+    "project": 1,
+    "members": [
+      "Diya Kulshrestha",
+      "Shyam Saini",
+      "Shivam Kumar Gupta",
+      "Kunal Gupta"
+    ],
+    "leader": "Diya Kulshrestha",
+    "room": 302
+  },
+  {
+    "team": 2,
+    "project": 3,
+    "members": [
+      "Mahi Agarwal",
+      "Praveen Kumar Sharma",
+      "Shreyash Shankar",
+      "Yuvraj Jindal"
+    ],
+    "leader": "Mahi Agarwal",
+    "room": 302
+  },
+  {
+    "team": 3,
+    "project": 4,
+    "members": [
+      "Sejal Rajawat",
+      "Uttam Pachauri",
+      "Vishal Verma",
+      "Akash Pratap Singh"
+    ],
+    "leader": "Sejal Rajawat",
+    "room": 302
+  },
+  {
+    "team": 4,
+    "project": 7,
+    "members": [
+      "Riya Sharma",
+      "Dev Upadhyay",
+      "Dwig Yadav",
+      "Priyanka Swaraj"
+    ],
+    "leader": "Riya Sharma",
+    "room": 302
+  },
+  {
+    "team": 5,
+    "project": 10,
+    "members": [
+      "Priyanshi Agarwal",
+      "Dev",
+      "Aditya Dabas",
+      "Akshita Maheshwari"
+    ],
+    "leader": "Priyanshi Agarwal",
+    "room": 302
+  },
+  {
+    "team": 6,
+    "project": 13,
+    "members": [
+      "Anshika Garg",
+      "Abhishek Chauhan",
+      "Mohan Sharma",
+      "Mayank"
+    ],
+    "leader": "Anshika Garg",
+    "room": 302
+  },
+  {
+    "team": 7,
+    "project": 15,
+    "members": [
+      "Lavanya",
+      "Sachin Kumar",
+      "Adarsh Katara",
+      "Piyush Singhal"
+    ],
+    "leader": "Lavanya",
+    "room": 302
+  },
+  {
+    "team": 8,
+    "project": 2,
+    "members": [
+      "Bhoomi Varshney",
+      "Rohit Chauhan",
+      "Aryan Kumar",
+      "Vansh"
+    ],
+    "leader": "Bhoomi Varshney",
+    "room": 302
+  },
+  {
+    "team": 9,
+    "project": 5,
+    "members": [
+      "Priya Sharma",
+      "Unnati Agarwal",
+      "Yash Shukla",
+      "Abhay Singh"
+    ],
+    "leader": "Priya Sharma",
+    "room": 302
+  },
+  {
+    "team": 10,
+    "project": 6,
+    "members": [
+      "Anjali Kumari",
+      "Rishabh Bansal",
+      "Parth Gupta",
+      "Harshit Gautam"
+    ],
+    "leader": "Anjali Kumari",
+    "room": 302
+  },
+  {
+    "team": 11,
+    "project": 8,
+    "members": [
+      "Anushka Gupta",
+      "Anmol Shukla",
+      "Shrikant Sharma",
+      "Sahil Kumar"
+    ],
+    "leader": "Anushka Gupta",
+    "room": 302
+  },
+  {
+    "team": 12,
+    "project": 9,
+    "members": [
+      "Payal",
+      "Pushkar Goyal",
+      "Prabhat Singh",
+      "Radhika Gupta"
+    ],
+    "leader": "Payal",
+    "room": 302
+  },
+  {
+    "team": 13,
+    "project": 11,
+    "members": [
+      "Shreya Singh",
+      "Mitali Singh",
+      "Aditya Gupta",
+      "Mayank Gupta"
+    ],
+    "leader": "Shreya Singh",
+    "room": 302
+  },
+  {
+    "team": 14,
+    "project": 12,
+    "members": [
+      "Saniya",
+      "Sahil Chaudhary",
+      "Manav Gupta",
+      "Shivam Jha"
+    ],
+    "leader": "Saniya",
+    "room": 302
+  },
+  {
+    "team": 15,
+    "project": 14,
+    "members": [
+      "Poorvi Agrawal",
+      "Rachit Sharma",
+      "Meenakshi",
+      "Kashish Pratap Singh"
+    ],
+    "leader": "Poorvi Agrawal",
+    "room": 302
+  },
+  {
+    "team": 16,
+    "project": 16,
+    "members": [
+      "Samriddhi Bansal",
+      "Kajal Saraswat",
+      "Kushagra Kansal",
+      "Aakarsh Kashyap"
+    ],
+    "leader": "Samriddhi Bansal",
+    "room": 302
+  },
+  {
+    "team": 17,
+    "project": 17,
+    "members": [
+      "Vaishnavi Pandey",
+      "Shivam Gautam",
+      "Aryan Naithani",
+      "Medhavi Chaubey"
+    ],
+    "leader": "Vaishnavi Pandey",
+    "room": 302
+  },
+  {
+    "team": 18,
+    "project": 1,
+    "members": [
+      "Mahak Kushwah",
+      "Mohit Ratnani",
+      "Shaurya Pratap Singh",
+      "Aman Kumar Pandey"
+    ],
+    "leader": "Mahak Kushwah",
+    "room": 302
+  },
+  {
+    "team": 19,
+    "project": 3,
+    "members": [
+      "Nidhi",
+      "Ismail Siddiqui",
+      "Piyush Gupta",
+      "Abhay Tarkar"
+    ],
+    "leader": "Nidhi",
+    "room": 302
+  },
+  {
+    "team": 20,
+    "project": 4,
+    "members": [
+      "Palak Sharma",
+      "Priyansu",
+      "Avneet Singh Dang",
+      "Jatin Sharma"
+    ],
+    "leader": "Palak Sharma",
+    "room": 304
+  },
+  {
+    "team": 21,
+    "project": 7,
+    "members": [
+      "Kavya Agarwal",
+      "Prayag Sharma",
+      "Uttam Singh",
+      "Kanak Pratap Singh"
+    ],
+    "leader": "Kavya Agarwal",
+    "room": 304
+  },
+  {
+    "team": 22,
+    "project": 10,
+    "members": [
+      "Upasana Porwal",
+      "Khushi Sharma",
+      "Ankit Gupta",
+      "Dhairya Bhatnagar"
+    ],
+    "leader": "Upasana Porwal",
+    "room": 304
+  },
+  {
+    "team": 23,
+    "project": 13,
+    "members": [
+      "Vaishnavi Maheshwari",
+      "Shikhar Verma",
+      "Dev Kumar Tarkar",
+      "Tanuj Bansal"
+    ],
+    "leader": "Vaishnavi Maheshwari",
+    "room": 304
+  },
+  {
+    "team": 24,
+    "project": 15,
+    "members": [
+      "Aaradhya Rawat",
+      "Prabhat Pandey",
+      "Aadya Singh",
+      "Kaushal Kumar"
+    ],
+    "leader": "Aaradhya Rawat",
+    "room": 304
+  },
+  {
+    "team": 25,
+    "project": 2,
+    "members": [
+      "Payal Agrawal",
+      "Alkesh Patel",
+      "Dhruv Sharma",
+      "Vaibhav Agrawal"
+    ],
+    "leader": "Payal Agrawal",
+    "room": 304
+  },
+  {
+    "team": 26,
+    "project": 5,
+    "members": [
+      "Jyoti Kumari",
+      "Ankit Patel",
+      "Rahul",
+      "Piyush Pandey"
+    ],
+    "leader": "Jyoti Kumari",
+    "room": 304
+  },
+  {
+    "team": 27,
+    "project": 6,
+    "members": [
+      "Aditi Agarwal",
+      "Aryan Agarwal",
+      "Bhoomi Gupta",
+      "Rahul Chaudhary"
+    ],
+    "leader": "Aditi Agarwal",
+    "room": 304
+  },
+  {
+    "team": 28,
+    "project": 8,
+    "members": [
+      "Palak Sharma",
+      "Rudraksh Mishra",
+      "Bhavya Jain",
+      "Krishna Agarwal"
+    ],
+    "leader": "Palak Sharma",
+    "room": 304
+  },
+  {
+    "team": 29,
+    "project": 9,
+    "members": [
+      "Suhani",
+      "Udit Bhatt",
+      "Parth Gupta",
+      "Harsh Chaudhary"
+    ],
+    "leader": "Suhani",
+    "room": 304
+  },
+  {
+    "team": 30,
+    "project": 11,
+    "members": [
+      "Ishita Goyal",
+      "Khushi Devi",
+      "Jagesh Goyal",
+      "Bhavishya Goyal"
+    ],
+    "leader": "Ishita Goyal",
+    "room": 304
+  },
+  {
+    "team": 31,
+    "project": 12,
+    "members": [
+      "Manisha Gautam",
+      "Ravi Kumar",
+      "Vansh Verma",
+      "Ishaan Rastogi"
+    ],
+    "leader": "Manisha Gautam",
+    "room": 304
+  },
+  {
+    "team": 32,
+    "project": 14,
+    "members": [
+      "Ritika",
+      "Anushka Chaturvedi",
+      "Akhil Pratap Singh",
+      "Dheeraj Yadav"
+    ],
+    "leader": "Ritika",
+    "room": 304
+  },
+  {
+    "team": 33,
+    "project": 16,
+    "members": [
+      "Mehek Sethi",
+      "Jayant Kumar",
+      "Ayush Kumar Tiwary",
+      "Harshal Gautam"
+    ],
+    "leader": "Mehek Sethi",
+    "room": 304
+  },
+  {
+    "team": 34,
+    "project": 17,
+    "members": [
+      "Vanshika Gupta",
+      "Ayush Anand",
+      "Raushan Kumar",
+      "Ronak Porwal"
+    ],
+    "leader": "Vanshika Gupta",
+    "room": 304
+  },
+  {
+    "team": 35,
+    "project": 1,
+    "members": [
+      "Monika Chanchal",
+      "Raghav Bansal",
+      "Kanishk Singhal",
+      "Ashish Agarwal"
+    ],
+    "leader": "Monika Chanchal",
+    "room": 304
+  },
+  {
+    "team": 36,
+    "project": 3,
+    "members": [
+      "Meenakshi Gupta",
+      "Himanshu",
+      "Prince Soni",
+      "Rinku"
+    ],
+    "leader": "Meenakshi Gupta",
+    "room": 304
+  },
+  {
+    "team": 37,
+    "project": 4,
+    "members": [
+      "Palak Bindal",
+      "Aryan Kumar",
+      "Abhyuday Singh",
+      "Suraj"
+    ],
+    "leader": "Palak Bindal",
+    "room": 304
+  },
+  {
+    "team": 38,
+    "project": 7,
+    "members": [
+      "Khushi Agarwal",
+      "Rahul",
+      "Arunesh Jaitly"
+    ],
+    "leader": "Khushi Agarwal",
+    "room": 304
+  }
+]

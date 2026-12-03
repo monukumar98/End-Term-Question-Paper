@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Explore 17 Java Spring Boot problem statements and register for the Coding Blocks team hackathon.">
+<title>Spring Boot Hackathon | Coding Blocks</title>
+<style>
+:root{color-scheme:light;--paper:#faf9f7;--ink:#201d1b;--muted:#514c48;--line:#ded9d4;--red:#ae3428;--pale:#f7e6e0;--hero:#241e1c}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.55 system-ui,sans-serif}
+a{color:inherit}
+.wrap{width:min(1180px,calc(100% - 48px));margin-inline:auto}
+header{background:#fff;border-bottom:1px solid var(--line)}
+nav,footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:15px}
+nav img{display:block;width:154px;height:auto}
+nav .links{display:flex;align-items:center;gap:24px}
+.button{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;background:var(--red);color:#fff;font-weight:720;border-radius:7px;padding:11px 17px}
+.button:hover{background:#88291f}
+.hero{background:var(--hero);color:#fff;border-bottom:4px solid #db614f}
+.hero .wrap{display:grid;grid-template-columns:1.4fr 0.78fr;align-items:center;gap:48px;padding-block:73px}
+.kicker,.meta,.code-label{font:700 .875rem/1.3 ui-monospace,monospace;letter-spacing:.035em}
+.kicker,.code-label{color:#ffad99}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(3rem,7vw,6.2rem);line-height:.98;letter-spacing:-.075em;margin:15px 0 24px}
+.hero p{color:#ede0d8;font-size:1.125rem;max-width:48ch}
+.hero .button{margin-top:26px;background:#ffab97;color:#241e1c}
+.hero .button:hover{background:#ffd1c5}
+.terminal{border:1px solid #66524b;border-radius:12px;background:#302725;overflow:hidden}
+.code-label{padding:14px 19px;border-bottom:1px solid #66524b}
+pre{font-size:clamp(.75rem,1.25vw,.96rem);padding:14px 18px 20px;line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere}
+.syntax{color:#ffad99}
+main{padding-block:54px 70px}
+h2{font-size:clamp(2rem,4vw,3.45rem);line-height:1.05;letter-spacing:-.06em;margin-bottom:12px}
+.intro p{max-width:76ch;color:var(--muted)}
+.controls{display:flex;flex-wrap:wrap;align-items:end;gap:14px;margin:25px 0 13px}
+.controls label{display:grid;gap:5px;font-weight:650;font-size:.875rem}
+.controls label:first-child{flex:1;min-width:min(100%,235px)}
+input,select{font:inherit;font-size:1rem;color:var(--ink);border:1px solid #9c928b;background:white;border-radius:7px;padding:10px 13px;min-width:0}
+#count{font-size:.875rem;color:var(--muted);margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
+article{border:1px solid var(--line);border-radius:10px;padding:19px;background:#fff;scroll-margin-top:20px}
+article:has(details[open]){grid-column:1/-1;border-color:#ad7669}
+.meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;color:var(--red);margin-bottom:14px}
+h3{font-size:1.28rem;line-height:1.17;letter-spacing:-.028em;margin-bottom:10px}
+article p{color:var(--muted)}
+summary{cursor:pointer;color:var(--red);font-weight:700;margin-top:16px}
+.detail{border-top:1px solid var(--line);margin-top:16px;padding-top:16px;overflow-wrap:anywhere}
+dl{display:grid;grid-template-columns:minmax(175px,1fr) 3fr;gap:12px 18px}
+dt{font-weight:700}
+dd{margin:0;color:var(--muted)}
+.share{color:var(--red);font-weight:650}
+#assignments{margin-bottom:44px}
+#assignments p{color:var(--muted)}
+#team-count{margin-bottom:12px}
+.assignment-table{overflow:auto;max-height:390px;border:1px solid var(--line);border-radius:10px;background:white}
+table{width:100%;border-collapse:collapse;min-width:690px;text-align:left}
+th,td{padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{position:sticky;top:0;background:var(--pale)}
+tbody th{white-space:nowrap}
+td a{color:var(--red);font-weight:650}
+.submission{margin-top:44px;padding:25px;border:1px solid var(--line);border-radius:10px;background:var(--pale)}
+.submission p{color:var(--muted);margin-bottom:16px}
+footer{border-top:1px solid var(--line);background:white}
+:focus-visible{outline:3px solid #ae3428;outline-offset:4px}
+[hidden]{display:none!important}
+@media(max-width:880px){.hero .wrap{gap:22px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.wrap{width:calc(100% - 30px)}.hero .wrap{grid-template-columns:1fr;padding-block:46px}.terminal{margin-top:8px}.grid{grid-template-columns:1fr}nav img{width:116px}dl{grid-template-columns:1fr;gap:3px}dd{margin-bottom:10px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><nav class="wrap" aria-label="Main navigation">
+<a href="./" aria-label="Coding Blocks home"><img src="coding-blocks.webp" alt="Coding Blocks" width="511" height="181"></a>
+<div class="links"><a href="#assignments">Team assignments</a></div>
+</nav></header>
+<section class="hero"><div class="wrap">
+<div><div class="kicker">CODING BLOCKS / TEAM HACKATHON</div><h1>Spring Boot<br>Hackathon</h1>
+<p>Choose from 17 project challenges and build a full-stack application with Java and Spring Boot.</p>
+<a class="button" href="#problems">Explore challenges</a></div>
+<div class="terminal" aria-hidden="true"><div class="code-label">HackathonApplication.java</div><pre><span class="syntax">@SpringBootApplication</span>
+public class HackathonApplication {
+    public static void main(String[] args) {
+        SpringApplication.run(
+            HackathonApplication.class, args
+        );
+    }
+}</pre></div>
+</div></section>
+<main class="wrap">
+<section id="assignments" aria-labelledby="assignment-title">
+<h2 id="assignment-title">Team project assignments</h2>
+<p>Search by student name or team number. Each team builds one project together.</p>
+<div class="controls"><label>Find your team <input id="team-search" type="search" placeholder="Student name or team number"></label></div>
+<p id="team-count" role="status">38 teams</p>
+<div class="assignment-table" tabindex="0" role="region" aria-label="Team project assignments table"><table>
+<thead><tr><th scope="col">Team</th><th scope="col">Team members</th><th scope="col">Team leader</th><th scope="col">Room No.</th><th scope="col">Assigned project</th></tr></thead>
+<tbody id="team-rows">$assignments</tbody>
+</table></div></section>
+<section id="problems" aria-labelledby="catalog-title">
+<div class="intro"><h2 id="catalog-title">Problem statements</h2><p>Compare the briefs by domain, then open a challenge for its requirements, suggested stack, data model and demo checklist.</p></div>
+<div class="controls"><label>Search challenges <input id="search" type="search" placeholder="Search by title or problem ID"></label>
+<label>Domain <select id="domain"><option value="">All domains</option><option>AI Applications</option><option>Developer Tools</option><option>Platforms</option><option>Real-time</option><option>Web &amp; Business</option></select></label></div>
+<p id="count" role="status">17 challenges</p>
+<div class="grid">$cards</div>
+</section>
+<section class="submission" aria-labelledby="submit-title">
+<h2 id="submit-title">Project submission</h2>
+<p>Once your team has completed its project, submit it using the Google Form.</p>
+<a class="button" href="$form" target="_blank" rel="noopener noreferrer">Submit your project</a>
+</section>
+</main>
+<footer><div class="wrap"><span>© Coding Blocks</span></div></footer>
+<script>
+const teamSearch = document.querySelector('#team-search');
+const teamRows = Array.from(document.querySelectorAll('#team-rows tr'));
+teamSearch.addEventListener('input', () => {
+  const query = teamSearch.value.toLowerCase().trim().replace(/^team\s+/, '');
+  let visible = 0;
+  for (const row of teamRows) {
+    const teamNumber = Number(row.cells[0].textContent.replace('Team ', ''));
+    const matches = /^\d+$$/.test(query)
+      ? teamNumber === Number(query)
+      : row.textContent.toLowerCase().includes(query);
+    row.hidden = !matches;
+    visible += Number(matches);
+  }
+  document.querySelector('#team-count').textContent = visible
+    ? visible + (visible === 1 ? ' team' : ' teams')
+    : 'No matching teams.';
+});
+document.querySelector('#team-rows').addEventListener('click', event => {
+  if (event.target.closest('a')?.hash === location.hash) revealLinkedProblem();
+});
+const search = document.querySelector('#search');
+const domain = document.querySelector('#domain');
+const cards = Array.from(document.querySelectorAll('article'));
+const count = document.querySelector('#count');
+function filter() {
+  const query = search.value.trim().toLowerCase();
+  let visible = 0;
+  for (const card of cards) {
+    const matches = card.textContent.toLowerCase().includes(query) &&
+      (!domain.value || card.dataset.category === domain.value);
+    card.hidden = !matches;
+    visible += Number(matches);
+  }
+  count.textContent = visible ? visible + (visible === 1 ? ' challenge' : ' challenges') : 'No matching challenges. Try another search or domain.';
+}
+function revealLinkedProblem() {
+  const linked = cards.find(card => '#' + card.id === location.hash);
+  if (!linked) return;
+  if (linked.hidden) {
+    search.value = '';
+    domain.value = '';
+    filter();
+  }
+  linked.querySelector('details').open = true;
+  linked.scrollIntoView({block: 'start'});
+}
+for (const card of cards) {
+  const detail = card.querySelector('details');
+  detail.addEventListener('toggle', () => {
+    if (!detail.open) return;
+    for (const other of document.querySelectorAll('details[open]')) {
+      if (other !== detail) other.open = false;
+    }
+  });
+}
+search.addEventListener('input', filter);
+domain.addEventListener('change', filter);
+window.addEventListener('hashchange', revealLinkedProblem);
+revealLinkedProblem();
+</script>
+</body>
+</html>

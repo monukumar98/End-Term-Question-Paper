@@ -1,0 +1,152 @@
+GitHub Portfolio Generator|Developer Tools|Intermediate–Advanced|Visitor, Creator, Admin
+Generate a public portfolio and one-page résumé PDF from a GitHub username.
+Fetch paginated public repositories, languages and selected READMEs. Rank six featured repositories with a documented score. Stream progress and generate validated AI copy with an offline fallback.
+Give creators a live editor with reorder, hide and custom projects, three original templates, unique slugs and publish controls. Cache GitHub snapshots and preserve field-level edits on resync.
+Spring MVC REST + SSE, Spring Cache with Caffeine or Redis, Spring Data JPA, GitHub REST API, PDFBox.
+User, GitHubSnapshot, Portfolio, Project, Template
+POST /api/portfolios/generate; GET /api/jobs/{id}/events; PATCH /api/portfolios/{id}; GET /u/{slug}/resume.pdf
+Generate, edit and publish a portfolio. Resync while cached and show that the manual edits survive. Download its résumé.
+~
+Online Chess Arena with AI|Real-time|Advanced|Player, Spectator, Admin
+Run rated online chess matches and let players review their games or practise against an engine.
+Match players by rating and time control. Validate legal moves and finish conditions on the server. Keep authoritative clocks, restore state on reconnect and update Elo once.
+Offer six Stockfish practice levels, a per-move evaluation chart, profiles and PGN export. Use original board styling and artwork.
+Spring WebSocket/STOMP, chesslib or equivalent, Spring Security, Spring Data JPA, Stockfish integration.
+Player, Match, Move, ClockState, RatingHistory, Analysis
+POST /api/matchmaking; GET /api/games/{id}; /app/games/{id}/move; /topic/games/{id}
+Play across two clients, reconnect midgame and show a timed finish, an Elo update and a replay.
+~
+TypeRace — Multiplayer Typing Arena|Real-time|Intermediate–Advanced|Racer, Guest, Admin
+Race up to eight people on the same passage with live standings and server-calculated typing scores.
+Build public matchmaking and private invite rooms. Synchronise countdowns, reveal the text at start and reconstruct typing from bounded input batches.
+Calculate WPM and accuracy from server session timing. Handle disconnects and unfinished races. Flag impossible input patterns for review. Include passage modes, profile trends and time-window leaderboards.
+Spring WebSocket/STOMP, TaskScheduler, Spring Data JPA, Bean Validation.
+Racer, Passage, Room, Race, RaceResult
+POST /api/rooms; POST /api/rooms/{code}/join; /app/races/{id}/input; GET /api/leaderboards
+Race from two clients, submit an invalid burst and show the result and leaderboard.
+~
+Live Quiz Arena|Real-time|Intermediate–Advanced|Host, Player, Admin
+Host a live classroom quiz with PIN and QR joining, timed questions and a real-time leaderboard.
+Support quiz authoring for MCQ, true/false, text answers and polls. Generate draft questions from a topic or uploaded PDF and validate them before use.
+Provide a projector view and a separate player view. Drive phases and deadlines on the server. Accept one answer per player per question, restore sessions after reconnect and export a CSV report.
+Spring WebSocket/STOMP, TaskScheduler, Spring Data JPA, PDFBox, optional LLM integration.
+Quiz, Question, GameSession, Participant, Answer
+POST /api/quizzes; POST /api/games; POST /api/games/{pin}/join; /app/games/{id}/answer; GET /api/games/{id}/report.csv
+Host a quiz, join from two clients, reconnect mid-round and download the report.
+~
+Bike Taxi Dispatch Platform|Platforms|Advanced|Rider, Captain, Admin
+Build a bike-taxi booking simulation with fare estimates, dispatch and ride tracking.
+Approve captains, stream their locations, show pickup and destination routes, and estimate fares using distance and configurable surge. Offer trips to nearby captains with expiry.
+Assign each ride and captain atomically, enforce ride states with OTP start and post wallet entries once. Include a captain simulator, history, earnings and an admin view.
+Spring WebSocket/STOMP, Spring Data JPA, PostgreSQL, map provider or route fixtures, transactional ledger.
+Rider, Captain, Location, Ride, DispatchOffer, LedgerEntry
+POST /api/fares/estimate; POST /api/rides; POST /api/rides/{id}/accept; POST /api/rides/{id}/start
+Simulate two captains accepting one ride at once, complete the ride and verify a single ledger settlement.
+~
+Synced Listening Rooms|Real-time|Advanced|Host, DJ, Listener, Admin
+Listen together using a shared queue of tracks licensed for the demo.
+Create invite rooms with presence and server-enforced roles. Broadcast playback state with timestamps and sequence numbers. Estimate clock offset, correct drift and restore playback for late joins.
+Support collaborative queues, vote-to-skip, automatic advance and host handover. Display per-client drift and account for browser autoplay permission.
+Spring WebSocket/STOMP, TaskScheduler, Spring Data JPA, browser audio APIs.
+Room, Member, Track, QueueItem, PlaybackState, Vote
+POST /api/rooms; POST /api/rooms/{id}/queue; /app/rooms/{id}/playback; /topic/rooms/{id}
+Sync two devices through play, pause, seek and late join, then demonstrate skip voting.
+~
+Solar Website & Lead Engine|Web & Business|Intermediate–Advanced|Visitor, Sales, Admin
+Help a rooftop-solar provider estimate system sizes and turn visits into qualified leads.
+Build responsive marketing, service and project pages. Let users mark a roof polygon and estimate area, panel count, energy generation, cost and savings from configurable inputs.
+Store estimate snapshots with leads, protect the form against spam and give sales a searchable pipeline. Add a small CMS and crawlable pages with a sitemap.
+Spring MVC + Thymeleaf, Spring Security, Spring Data JPA, Bean Validation, mapping provider.
+RoofEstimate, PricingRule, Lead, PipelineStage, ContentPage
+POST /api/estimates; POST /api/leads; PATCH /api/leads/{id}/stage; GET /sitemap.xml
+Draw a roof, submit an estimate-backed lead and move it through the sales pipeline.
+~
+AutoDev — Reviewed AI Code Changes|Developer Tools|Advanced|Owner, Reviewer, Admin
+Turn tasks from a repository you own into reviewed pull requests for routine application changes.
+Validate tasks.json, order tasks by priority and prerequisites, and avoid duplicate runs for the same task. Generate a bounded structured patch and show the proposed diff.
+Check the approved project in an isolated workspace with a fixed Maven test command, limits and logs. Provide a dry run, manual approval before pushing, a kill switch and run history.
+Spring Batch or TaskScheduler, Spring Data JPA, JSON Schema validation, GitHub API, SSE.
+Project, Task, Run, Patch, Approval
+POST /api/projects/{id}/runs; GET /api/runs/{id}/events; POST /api/runs/{id}/approve
+Run a routine feature task on a demo repository, show the test output and approve a draft pull request.
+~
+AI Investor Pitch Arena|AI Applications|Advanced|Founder, Host, Audience, Admin
+Pitch to five original AI investor personas in a live educational negotiation simulation.
+Capture founder metrics and extract editable pitch details from a PDF. Orchestrate fair turns and follow-ups, record private assessments and broadcast the audience stage.
+Validate offers, deadlines and counteroffers server-side. Calculate valuation, dilution and royalty scenarios in Java. Produce a scorecard with moderated feedback and deal history.
+Spring WebSocket/STOMP or SSE, Spring Data JPA, structured LLM output, PDFBox, BigDecimal.
+Startup, Pitch, Persona, Offer, AudienceVote, Scorecard
+POST /api/pitches; POST /api/pitches/{id}/offers; POST /api/offers/{id}/counter; GET /api/pitches/{id}/scorecard
+Upload a pitch, run live questions and counteroffers, then export the scorecard.
+~
+TeamUp — Hackathon Teammate Matching|Platforms|Intermediate–Advanced|Participant, Captain, Admin
+Match participants with complementary skills and availability inside each hackathon.
+Collect profiles and skills, rank candidates with an explanation and support likes and passes by touch, mouse or keyboard.
+Create exactly one match from mutual likes. Provide chat, team invitations, captain transfer and atomic team-size enforcement. Keep block and report controls available.
+Spring Security, Spring Data JPA, PostgreSQL unique constraints, Spring WebSocket/STOMP.
+Profile, Event, Swipe, Match, Message, Team, Invitation
+GET /api/events/{id}/candidates; POST /api/swipes; POST /api/teams/{id}/invitations; /app/matches/{id}/chat
+Create a mutual match, exchange messages and show that concurrent invites cannot overfill a team.
+~
+Munim AI — Voice-Note Khata|AI Applications|Advanced|Shop Owner
+Turn Hindi, Hinglish and English voice notes or texts into a shopkeeper’s ledger entries.
+Use a WhatsApp webhook or fixture adapter with allowlisted senders and message deduplication. Transcribe audio and extract structured intents. Compare parsed amounts and confirm ambiguous names or values before writing.
+Store money in a transactional ledger with compensating entries for undo. Add a contact dashboard, balances and an audit view for transcripts and confirmation status.
+Spring MVC webhooks, Spring Data JPA, Spring Security, Whisper adapter, structured LLM output.
+Contact, InboundMessage, Transcript, PendingConfirmation, LedgerEntry
+POST /api/webhooks/whatsapp; GET /api/contacts/{id}/ledger; POST /api/ledger/{id}/reverse
+Replay duplicate messages, confirm an ambiguous amount and reverse the original entry with an auditable trail.
+~
+Fractional Real Estate Investment Portal|Platforms|Advanced|Investor, Broker, Admin
+Simulate fractional property listings, funding and sale payouts with demo funds.
+Give brokers a listing workflow, admins an approval queue and investors a searchable marketplace and portfolio. Enforce valid property states and an atomic cap on units sold.
+Use a mock wallet and an auditable ledger. Compute ownership and round sale payouts deterministically. Make funding and payout requests idempotent.
+Spring Security, Spring Data JPA, PostgreSQL transactions, BigDecimal.
+Property, Investment, Holding, Wallet, LedgerEntry, Payout
+POST /api/properties; POST /api/properties/{id}/investments; POST /api/properties/{id}/sale; GET /api/portfolio
+Race two purchases for the last units, then settle a mock sale and reconcile the payouts.
+~
+Custom Occasion Page Generator|Web & Business|Intermediate–Advanced|Creator, Viewer, Admin
+Generate a shareable birthday or anniversary page from a message, photos and a theme.
+Provide an occasion wizard with Hindi, Hinglish and English copy. Validate media type and size and offer three distinct original templates with mobile layouts and reduced-motion support.
+Publish to unique URLs with a QR share kit. Let creators edit, duplicate, unpublish and delete pages from a private dashboard.
+Spring MVC + Thymeleaf, Spring Data JPA, multipart uploads, object storage or local demo storage, ZXing.
+Creator, OccasionPage, Media, Template, PageView
+POST /api/pages; POST /api/pages/{id}/media; POST /api/pages/{id}/publish; GET /p/{slug}
+Create and publish a page, change its theme without losing content, and scan the QR on a second device.
+~
+Focus Mode Dashboard|Developer Tools|Advanced|User, Admin
+Start and stop a voluntary focus session from a browser dashboard paired with a local companion.
+Support one desktop OS with a visible agent and explicit pairing. Show which apps are covered before starting and keep the browser, agent and essential system features accessible.
+Use a fixed set of consented actions such as hiding supported distractions or showing reminders. Include a countdown, local stop control, expiry, recovery after connection loss and session history.
+Spring Boot REST, Spring Security, Spring Data JPA, Java companion for one OS.
+User, DevicePairing, FocusPolicy, FocusSession
+POST /api/devices/pair; POST /api/focus-sessions; POST /api/focus-sessions/{id}/stop; GET /api/focus-sessions
+Pair the agent, begin a timed session, stop it locally and show that normal operation is restored.
+~
+The Angaar Labs Studio Website|Web & Business|Intermediate|Visitor, CMS Admin
+Build an original portfolio site for a web development studio with case studies and a project inquiry form.
+Design responsive home, services, work, about and contact pages. Add a signature hero, reusable design tokens, filterable work and case-study pages.
+Store validated project inquiries and show submission feedback. Allow an admin to manage case studies. Check keyboard navigation, mobile layouts and reduced motion.
+Spring MVC + Thymeleaf, Spring Security, Spring Data JPA, Bean Validation.
+CaseStudy, Service, Inquiry, Admin
+GET /work; GET /work/{slug}; POST /api/inquiries; POST /api/admin/case-studies
+Filter the portfolio, open a case study and submit an inquiry visible in the admin view.
+~
+Browser Overlay Detection Dashboard|Developer Tools|Advanced|Candidate, Proctor, Admin
+Flag suspicious overlays inside a controlled demo exam and show the evidence for human review.
+Let admins configure exams and assign participants. Show a monitoring notice and collect only first-party page integrity signals, such as visibility changes or unexpected elements in the demo exam DOM.
+Batch signals, score severity server-side and broadcast updates to authorised proctors. Include timelines, review notes and synthetic load tests for 500 sessions. Treat signals as review cues.
+Spring WebSocket/STOMP, Spring Security, Spring Data JPA, optional Redis, browser MutationObserver.
+Exam, ExamAssignment, Session, Signal, Flag, Review
+POST /api/exams; POST /api/sessions/{id}/signals; /topic/exams/{id}/flags; PATCH /api/flags/{id}/review
+Trigger a synthetic overlay and a benign DOM change. Show flag scoring, review status and load-test results.
+~
+E-commerce Project Generator|Developer Tools|Advanced|Builder, Admin
+Generate a runnable Java Spring Boot storefront from a module selection and download it as a ZIP.
+Offer at least six modules with dependency resolution, including products, accounts, cart, orders, checkout and admin. Validate selections and show why prerequisites are required.
+Render a Maven project with controllers, services, persistence models, storefront templates, sample data and commented environment settings. Wire demo checkout end to end and package the project on demand.
+Spring Boot, Spring MVC, Spring Data JPA, FreeMarker or equivalent templating, ZipOutputStream, Maven.
+Build, Module, ModuleDependency, GenerationJob, Artifact
+GET /api/modules; POST /api/builds; POST /api/builds/{id}/generate; GET /api/builds/{id}/zip
+Download and run a generated store, then complete browse, add-to-cart, order and mock payment.
